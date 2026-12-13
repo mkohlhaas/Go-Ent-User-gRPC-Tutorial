@@ -45,6 +45,9 @@ func (User) Edges() []ent.Edge {
 func (User) Annotations() []schema.Annotation {
 	return []schema.Annotation{
 		entproto.Message(),
-		entproto.Service(),
+		entproto.Service(), // allow everything
+		// prevent our gRPC client from mutating entries
+		// entproto.Service(entproto.Methods(
+		// 	entproto.MethodCreate | entproto.MethodGet | entproto.MethodList | entproto.MethodBatchCreate)),
 	}
 }

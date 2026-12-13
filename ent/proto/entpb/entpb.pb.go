@@ -11,7 +11,7 @@ package entpb
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	_ "google.golang.org/protobuf/types/known/emptypb"
 	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
 	reflect "reflect"
 	sync "sync"
@@ -120,7 +120,7 @@ func (x ListUserRequest_View) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListUserRequest_View.Descriptor instead.
 func (ListUserRequest_View) EnumDescriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{6, 0}
+	return file_entpb_entpb_proto_rawDescGZIP(), []int{4, 0}
 }
 
 type Category struct {
@@ -355,94 +355,6 @@ func (x *GetUserRequest) GetView() GetUserRequest_View {
 	return GetUserRequest_VIEW_UNSPECIFIED
 }
 
-type UpdateUserRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpdateUserRequest) Reset() {
-	*x = UpdateUserRequest{}
-	mi := &file_entpb_entpb_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdateUserRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdateUserRequest) ProtoMessage() {}
-
-func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdateUserRequest.ProtoReflect.Descriptor instead.
-func (*UpdateUserRequest) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *UpdateUserRequest) GetUser() *User {
-	if x != nil {
-		return x.User
-	}
-	return nil
-}
-
-type DeleteUserRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeleteUserRequest) Reset() {
-	*x = DeleteUserRequest{}
-	mi := &file_entpb_entpb_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeleteUserRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeleteUserRequest) ProtoMessage() {}
-
-func (x *DeleteUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeleteUserRequest.ProtoReflect.Descriptor instead.
-func (*DeleteUserRequest) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *DeleteUserRequest) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
 type ListUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
@@ -454,7 +366,7 @@ type ListUserRequest struct {
 
 func (x *ListUserRequest) Reset() {
 	*x = ListUserRequest{}
-	mi := &file_entpb_entpb_proto_msgTypes[6]
+	mi := &file_entpb_entpb_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -466,7 +378,7 @@ func (x *ListUserRequest) String() string {
 func (*ListUserRequest) ProtoMessage() {}
 
 func (x *ListUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[6]
+	mi := &file_entpb_entpb_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -479,7 +391,7 @@ func (x *ListUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserRequest.ProtoReflect.Descriptor instead.
 func (*ListUserRequest) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{6}
+	return file_entpb_entpb_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListUserRequest) GetPageSize() int32 {
@@ -513,7 +425,7 @@ type ListUserResponse struct {
 
 func (x *ListUserResponse) Reset() {
 	*x = ListUserResponse{}
-	mi := &file_entpb_entpb_proto_msgTypes[7]
+	mi := &file_entpb_entpb_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -525,7 +437,7 @@ func (x *ListUserResponse) String() string {
 func (*ListUserResponse) ProtoMessage() {}
 
 func (x *ListUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[7]
+	mi := &file_entpb_entpb_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -538,7 +450,7 @@ func (x *ListUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserResponse.ProtoReflect.Descriptor instead.
 func (*ListUserResponse) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{7}
+	return file_entpb_entpb_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListUserResponse) GetUserList() []*User {
@@ -564,7 +476,7 @@ type BatchCreateUsersRequest struct {
 
 func (x *BatchCreateUsersRequest) Reset() {
 	*x = BatchCreateUsersRequest{}
-	mi := &file_entpb_entpb_proto_msgTypes[8]
+	mi := &file_entpb_entpb_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -576,7 +488,7 @@ func (x *BatchCreateUsersRequest) String() string {
 func (*BatchCreateUsersRequest) ProtoMessage() {}
 
 func (x *BatchCreateUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[8]
+	mi := &file_entpb_entpb_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -589,7 +501,7 @@ func (x *BatchCreateUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchCreateUsersRequest.ProtoReflect.Descriptor instead.
 func (*BatchCreateUsersRequest) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{8}
+	return file_entpb_entpb_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *BatchCreateUsersRequest) GetRequests() []*CreateUserRequest {
@@ -608,7 +520,7 @@ type BatchCreateUsersResponse struct {
 
 func (x *BatchCreateUsersResponse) Reset() {
 	*x = BatchCreateUsersResponse{}
-	mi := &file_entpb_entpb_proto_msgTypes[9]
+	mi := &file_entpb_entpb_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -620,7 +532,7 @@ func (x *BatchCreateUsersResponse) String() string {
 func (*BatchCreateUsersResponse) ProtoMessage() {}
 
 func (x *BatchCreateUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entpb_entpb_proto_msgTypes[9]
+	mi := &file_entpb_entpb_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -633,7 +545,7 @@ func (x *BatchCreateUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchCreateUsersResponse.ProtoReflect.Descriptor instead.
 func (*BatchCreateUsersResponse) Descriptor() ([]byte, []int) {
-	return file_entpb_entpb_proto_rawDescGZIP(), []int{9}
+	return file_entpb_entpb_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BatchCreateUsersResponse) GetUsers() []*User {
@@ -666,11 +578,7 @@ const file_entpb_entpb_proto_rawDesc = "" +
 	"\x04View\x12\x14\n" +
 	"\x10VIEW_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05BASIC\x10\x01\x12\x11\n" +
-	"\rWITH_EDGE_IDS\x10\x02\"4\n" +
-	"\x11UpdateUserRequest\x12\x1f\n" +
-	"\x04user\x18\x01 \x01(\v2\v.entpb.UserR\x04user\"#\n" +
-	"\x11DeleteUserRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\"\xba\x01\n" +
+	"\rWITH_EDGE_IDS\x10\x02\"\xba\x01\n" +
 	"\x0fListUserRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
@@ -686,12 +594,10 @@ const file_entpb_entpb_proto_rawDesc = "" +
 	"\x17BatchCreateUsersRequest\x124\n" +
 	"\brequests\x18\x01 \x03(\v2\x18.entpb.CreateUserRequestR\brequests\"=\n" +
 	"\x18BatchCreateUsersResponse\x12!\n" +
-	"\x05users\x18\x01 \x03(\v2\v.entpb.UserR\x05users2\xdf\x02\n" +
+	"\x05users\x18\x01 \x03(\v2\v.entpb.UserR\x05users2\xf2\x01\n" +
 	"\vUserService\x12/\n" +
 	"\x06Create\x12\x18.entpb.CreateUserRequest\x1a\v.entpb.User\x12)\n" +
-	"\x03Get\x12\x15.entpb.GetUserRequest\x1a\v.entpb.User\x12/\n" +
-	"\x06Update\x12\x18.entpb.UpdateUserRequest\x1a\v.entpb.User\x12:\n" +
-	"\x06Delete\x12\x18.entpb.DeleteUserRequest\x1a\x16.google.protobuf.Empty\x127\n" +
+	"\x03Get\x12\x15.entpb.GetUserRequest\x1a\v.entpb.User\x127\n" +
 	"\x04List\x12\x16.entpb.ListUserRequest\x1a\x17.entpb.ListUserResponse\x12N\n" +
 	"\vBatchCreate\x12\x1e.entpb.BatchCreateUsersRequest\x1a\x1f.entpb.BatchCreateUsersResponseB\x1bZ\x19user-grpc/ent/proto/entpbb\x06proto3"
 
@@ -708,7 +614,7 @@ func file_entpb_entpb_proto_rawDescGZIP() []byte {
 }
 
 var file_entpb_entpb_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_entpb_entpb_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_entpb_entpb_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_entpb_entpb_proto_goTypes = []any{
 	(GetUserRequest_View)(0),         // 0: entpb.GetUserRequest.View
 	(ListUserRequest_View)(0),        // 1: entpb.ListUserRequest.View
@@ -716,43 +622,35 @@ var file_entpb_entpb_proto_goTypes = []any{
 	(*User)(nil),                     // 3: entpb.User
 	(*CreateUserRequest)(nil),        // 4: entpb.CreateUserRequest
 	(*GetUserRequest)(nil),           // 5: entpb.GetUserRequest
-	(*UpdateUserRequest)(nil),        // 6: entpb.UpdateUserRequest
-	(*DeleteUserRequest)(nil),        // 7: entpb.DeleteUserRequest
-	(*ListUserRequest)(nil),          // 8: entpb.ListUserRequest
-	(*ListUserResponse)(nil),         // 9: entpb.ListUserResponse
-	(*BatchCreateUsersRequest)(nil),  // 10: entpb.BatchCreateUsersRequest
-	(*BatchCreateUsersResponse)(nil), // 11: entpb.BatchCreateUsersResponse
-	(*wrapperspb.StringValue)(nil),   // 12: google.protobuf.StringValue
-	(*emptypb.Empty)(nil),            // 13: google.protobuf.Empty
+	(*ListUserRequest)(nil),          // 6: entpb.ListUserRequest
+	(*ListUserResponse)(nil),         // 7: entpb.ListUserResponse
+	(*BatchCreateUsersRequest)(nil),  // 8: entpb.BatchCreateUsersRequest
+	(*BatchCreateUsersResponse)(nil), // 9: entpb.BatchCreateUsersResponse
+	(*wrapperspb.StringValue)(nil),   // 10: google.protobuf.StringValue
 }
 var file_entpb_entpb_proto_depIdxs = []int32{
 	3,  // 0: entpb.Category.admin:type_name -> entpb.User
-	12, // 1: entpb.User.alias:type_name -> google.protobuf.StringValue
+	10, // 1: entpb.User.alias:type_name -> google.protobuf.StringValue
 	2,  // 2: entpb.User.administered:type_name -> entpb.Category
 	3,  // 3: entpb.CreateUserRequest.user:type_name -> entpb.User
 	0,  // 4: entpb.GetUserRequest.view:type_name -> entpb.GetUserRequest.View
-	3,  // 5: entpb.UpdateUserRequest.user:type_name -> entpb.User
-	1,  // 6: entpb.ListUserRequest.view:type_name -> entpb.ListUserRequest.View
-	3,  // 7: entpb.ListUserResponse.user_list:type_name -> entpb.User
-	4,  // 8: entpb.BatchCreateUsersRequest.requests:type_name -> entpb.CreateUserRequest
-	3,  // 9: entpb.BatchCreateUsersResponse.users:type_name -> entpb.User
-	4,  // 10: entpb.UserService.Create:input_type -> entpb.CreateUserRequest
-	5,  // 11: entpb.UserService.Get:input_type -> entpb.GetUserRequest
-	6,  // 12: entpb.UserService.Update:input_type -> entpb.UpdateUserRequest
-	7,  // 13: entpb.UserService.Delete:input_type -> entpb.DeleteUserRequest
-	8,  // 14: entpb.UserService.List:input_type -> entpb.ListUserRequest
-	10, // 15: entpb.UserService.BatchCreate:input_type -> entpb.BatchCreateUsersRequest
-	3,  // 16: entpb.UserService.Create:output_type -> entpb.User
-	3,  // 17: entpb.UserService.Get:output_type -> entpb.User
-	3,  // 18: entpb.UserService.Update:output_type -> entpb.User
-	13, // 19: entpb.UserService.Delete:output_type -> google.protobuf.Empty
-	9,  // 20: entpb.UserService.List:output_type -> entpb.ListUserResponse
-	11, // 21: entpb.UserService.BatchCreate:output_type -> entpb.BatchCreateUsersResponse
-	16, // [16:22] is the sub-list for method output_type
-	10, // [10:16] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	1,  // 5: entpb.ListUserRequest.view:type_name -> entpb.ListUserRequest.View
+	3,  // 6: entpb.ListUserResponse.user_list:type_name -> entpb.User
+	4,  // 7: entpb.BatchCreateUsersRequest.requests:type_name -> entpb.CreateUserRequest
+	3,  // 8: entpb.BatchCreateUsersResponse.users:type_name -> entpb.User
+	4,  // 9: entpb.UserService.Create:input_type -> entpb.CreateUserRequest
+	5,  // 10: entpb.UserService.Get:input_type -> entpb.GetUserRequest
+	6,  // 11: entpb.UserService.List:input_type -> entpb.ListUserRequest
+	8,  // 12: entpb.UserService.BatchCreate:input_type -> entpb.BatchCreateUsersRequest
+	3,  // 13: entpb.UserService.Create:output_type -> entpb.User
+	3,  // 14: entpb.UserService.Get:output_type -> entpb.User
+	7,  // 15: entpb.UserService.List:output_type -> entpb.ListUserResponse
+	9,  // 16: entpb.UserService.BatchCreate:output_type -> entpb.BatchCreateUsersResponse
+	13, // [13:17] is the sub-list for method output_type
+	9,  // [9:13] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_entpb_entpb_proto_init() }
@@ -766,7 +664,7 @@ func file_entpb_entpb_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_entpb_entpb_proto_rawDesc), len(file_entpb_entpb_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   10,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
