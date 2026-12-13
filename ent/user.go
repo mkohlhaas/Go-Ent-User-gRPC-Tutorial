@@ -20,6 +20,8 @@ type User struct {
 	Name string `json:"name,omitempty"`
 	// EmailAddress holds the value of the "email_address" field.
 	EmailAddress string `json:"email_address,omitempty"`
+	// Alias holds the value of the "alias" field.
+	Alias string `json:"alias,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the UserQuery when eager-loading is set.
 	Edges        UserEdges `json:"edges"`
@@ -51,7 +53,7 @@ func (*User) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case user.FieldID:
 			values[i] = new(sql.NullInt64)
-		case user.FieldName, user.FieldEmailAddress:
+		case user.FieldName, user.FieldEmailAddress, user.FieldAlias:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -85,6 +87,12 @@ func (_m *User) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field email_address", values[i])
 			} else if value.Valid {
 				_m.EmailAddress = value.String
+			}
+		case user.FieldAlias:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field alias", values[i])
+			} else if value.Valid {
+				_m.Alias = value.String
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -132,6 +140,9 @@ func (_m *User) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("email_address=")
 	builder.WriteString(_m.EmailAddress)
+	builder.WriteString(", ")
+	builder.WriteString("alias=")
+	builder.WriteString(_m.Alias)
 	builder.WriteByte(')')
 	return builder.String()
 }

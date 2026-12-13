@@ -56,6 +56,26 @@ func (_u *UserUpdate) SetNillableEmailAddress(v *string) *UserUpdate {
 	return _u
 }
 
+// SetAlias sets the "alias" field.
+func (_u *UserUpdate) SetAlias(v string) *UserUpdate {
+	_u.mutation.SetAlias(v)
+	return _u
+}
+
+// SetNillableAlias sets the "alias" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableAlias(v *string) *UserUpdate {
+	if v != nil {
+		_u.SetAlias(*v)
+	}
+	return _u
+}
+
+// ClearAlias clears the value of the "alias" field.
+func (_u *UserUpdate) ClearAlias() *UserUpdate {
+	_u.mutation.ClearAlias()
+	return _u
+}
+
 // AddAdministeredIDs adds the "administered" edge to the Category entity by IDs.
 func (_u *UserUpdate) AddAdministeredIDs(ids ...int) *UserUpdate {
 	_u.mutation.AddAdministeredIDs(ids...)
@@ -138,6 +158,12 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Alias(); ok {
+		_spec.SetField(user.FieldAlias, field.TypeString, value)
+	}
+	if _u.mutation.AliasCleared() {
+		_spec.ClearField(user.FieldAlias, field.TypeString)
 	}
 	if _u.mutation.AdministeredCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -229,6 +255,26 @@ func (_u *UserUpdateOne) SetNillableEmailAddress(v *string) *UserUpdateOne {
 	if v != nil {
 		_u.SetEmailAddress(*v)
 	}
+	return _u
+}
+
+// SetAlias sets the "alias" field.
+func (_u *UserUpdateOne) SetAlias(v string) *UserUpdateOne {
+	_u.mutation.SetAlias(v)
+	return _u
+}
+
+// SetNillableAlias sets the "alias" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableAlias(v *string) *UserUpdateOne {
+	if v != nil {
+		_u.SetAlias(*v)
+	}
+	return _u
+}
+
+// ClearAlias clears the value of the "alias" field.
+func (_u *UserUpdateOne) ClearAlias() *UserUpdateOne {
+	_u.mutation.ClearAlias()
 	return _u
 }
 
@@ -344,6 +390,12 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if value, ok := _u.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Alias(); ok {
+		_spec.SetField(user.FieldAlias, field.TypeString, value)
+	}
+	if _u.mutation.AliasCleared() {
+		_spec.ClearField(user.FieldAlias, field.TypeString)
 	}
 	if _u.mutation.AdministeredCleared() {
 		edge := &sqlgraph.EdgeSpec{

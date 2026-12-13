@@ -16,6 +16,8 @@ const (
 	FieldName = "name"
 	// FieldEmailAddress holds the string denoting the email_address field in the database.
 	FieldEmailAddress = "email_address"
+	// FieldAlias holds the string denoting the alias field in the database.
+	FieldAlias = "alias"
 	// EdgeAdministered holds the string denoting the administered edge name in mutations.
 	EdgeAdministered = "administered"
 	// Table holds the table name of the user in the database.
@@ -34,6 +36,7 @@ var Columns = []string{
 	FieldID,
 	FieldName,
 	FieldEmailAddress,
+	FieldAlias,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -62,6 +65,11 @@ func ByName(opts ...sql.OrderTermOption) OrderOption {
 // ByEmailAddress orders the results by the email_address field.
 func ByEmailAddress(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldEmailAddress, opts...).ToFunc()
+}
+
+// ByAlias orders the results by the alias field.
+func ByAlias(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAlias, opts...).ToFunc()
 }
 
 // ByAdministeredCount orders the results by administered count.

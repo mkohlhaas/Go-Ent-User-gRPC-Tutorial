@@ -12,6 +12,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -183,11 +184,12 @@ func (x *Category) GetAdmin() *User {
 }
 
 type User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	EmailAddress  string                 `protobuf:"bytes,3,opt,name=email_address,json=emailAddress,proto3" json:"email_address,omitempty"`
-	Administered  []*Category            `protobuf:"bytes,4,rep,name=administered,proto3" json:"administered,omitempty"`
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Id            int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                  `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	EmailAddress  string                  `protobuf:"bytes,3,opt,name=email_address,json=emailAddress,proto3" json:"email_address,omitempty"`
+	Alias         *wrapperspb.StringValue `protobuf:"bytes,5,opt,name=alias,proto3" json:"alias,omitempty"`
+	Administered  []*Category             `protobuf:"bytes,4,rep,name=administered,proto3" json:"administered,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -241,6 +243,13 @@ func (x *User) GetEmailAddress() string {
 		return x.EmailAddress
 	}
 	return ""
+}
+
+func (x *User) GetAlias() *wrapperspb.StringValue {
+	if x != nil {
+		return x.Alias
+	}
+	return nil
 }
 
 func (x *User) GetAdministered() []*Category {
@@ -638,15 +647,16 @@ var File_entpb_entpb_proto protoreflect.FileDescriptor
 
 const file_entpb_entpb_proto_rawDesc = "" +
 	"\n" +
-	"\x11entpb/entpb.proto\x12\x05entpb\x1a\x1bgoogle/protobuf/empty.proto\"Q\n" +
+	"\x11entpb/entpb.proto\x12\x05entpb\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1egoogle/protobuf/wrappers.proto\"Q\n" +
 	"\bCategory\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
-	"\x05admin\x18\x03 \x01(\v2\v.entpb.UserR\x05admin\"\x84\x01\n" +
+	"\x05admin\x18\x03 \x01(\v2\v.entpb.UserR\x05admin\"\xb8\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
-	"\remail_address\x18\x03 \x01(\tR\femailAddress\x123\n" +
+	"\remail_address\x18\x03 \x01(\tR\femailAddress\x122\n" +
+	"\x05alias\x18\x05 \x01(\v2\x1c.google.protobuf.StringValueR\x05alias\x123\n" +
 	"\fadministered\x18\x04 \x03(\v2\x0f.entpb.CategoryR\fadministered\"4\n" +
 	"\x11CreateUserRequest\x12\x1f\n" +
 	"\x04user\x18\x01 \x01(\v2\v.entpb.UserR\x04user\"\x8c\x01\n" +
@@ -712,35 +722,37 @@ var file_entpb_entpb_proto_goTypes = []any{
 	(*ListUserResponse)(nil),         // 9: entpb.ListUserResponse
 	(*BatchCreateUsersRequest)(nil),  // 10: entpb.BatchCreateUsersRequest
 	(*BatchCreateUsersResponse)(nil), // 11: entpb.BatchCreateUsersResponse
-	(*emptypb.Empty)(nil),            // 12: google.protobuf.Empty
+	(*wrapperspb.StringValue)(nil),   // 12: google.protobuf.StringValue
+	(*emptypb.Empty)(nil),            // 13: google.protobuf.Empty
 }
 var file_entpb_entpb_proto_depIdxs = []int32{
 	3,  // 0: entpb.Category.admin:type_name -> entpb.User
-	2,  // 1: entpb.User.administered:type_name -> entpb.Category
-	3,  // 2: entpb.CreateUserRequest.user:type_name -> entpb.User
-	0,  // 3: entpb.GetUserRequest.view:type_name -> entpb.GetUserRequest.View
-	3,  // 4: entpb.UpdateUserRequest.user:type_name -> entpb.User
-	1,  // 5: entpb.ListUserRequest.view:type_name -> entpb.ListUserRequest.View
-	3,  // 6: entpb.ListUserResponse.user_list:type_name -> entpb.User
-	4,  // 7: entpb.BatchCreateUsersRequest.requests:type_name -> entpb.CreateUserRequest
-	3,  // 8: entpb.BatchCreateUsersResponse.users:type_name -> entpb.User
-	4,  // 9: entpb.UserService.Create:input_type -> entpb.CreateUserRequest
-	5,  // 10: entpb.UserService.Get:input_type -> entpb.GetUserRequest
-	6,  // 11: entpb.UserService.Update:input_type -> entpb.UpdateUserRequest
-	7,  // 12: entpb.UserService.Delete:input_type -> entpb.DeleteUserRequest
-	8,  // 13: entpb.UserService.List:input_type -> entpb.ListUserRequest
-	10, // 14: entpb.UserService.BatchCreate:input_type -> entpb.BatchCreateUsersRequest
-	3,  // 15: entpb.UserService.Create:output_type -> entpb.User
-	3,  // 16: entpb.UserService.Get:output_type -> entpb.User
-	3,  // 17: entpb.UserService.Update:output_type -> entpb.User
-	12, // 18: entpb.UserService.Delete:output_type -> google.protobuf.Empty
-	9,  // 19: entpb.UserService.List:output_type -> entpb.ListUserResponse
-	11, // 20: entpb.UserService.BatchCreate:output_type -> entpb.BatchCreateUsersResponse
-	15, // [15:21] is the sub-list for method output_type
-	9,  // [9:15] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	12, // 1: entpb.User.alias:type_name -> google.protobuf.StringValue
+	2,  // 2: entpb.User.administered:type_name -> entpb.Category
+	3,  // 3: entpb.CreateUserRequest.user:type_name -> entpb.User
+	0,  // 4: entpb.GetUserRequest.view:type_name -> entpb.GetUserRequest.View
+	3,  // 5: entpb.UpdateUserRequest.user:type_name -> entpb.User
+	1,  // 6: entpb.ListUserRequest.view:type_name -> entpb.ListUserRequest.View
+	3,  // 7: entpb.ListUserResponse.user_list:type_name -> entpb.User
+	4,  // 8: entpb.BatchCreateUsersRequest.requests:type_name -> entpb.CreateUserRequest
+	3,  // 9: entpb.BatchCreateUsersResponse.users:type_name -> entpb.User
+	4,  // 10: entpb.UserService.Create:input_type -> entpb.CreateUserRequest
+	5,  // 11: entpb.UserService.Get:input_type -> entpb.GetUserRequest
+	6,  // 12: entpb.UserService.Update:input_type -> entpb.UpdateUserRequest
+	7,  // 13: entpb.UserService.Delete:input_type -> entpb.DeleteUserRequest
+	8,  // 14: entpb.UserService.List:input_type -> entpb.ListUserRequest
+	10, // 15: entpb.UserService.BatchCreate:input_type -> entpb.BatchCreateUsersRequest
+	3,  // 16: entpb.UserService.Create:output_type -> entpb.User
+	3,  // 17: entpb.UserService.Get:output_type -> entpb.User
+	3,  // 18: entpb.UserService.Update:output_type -> entpb.User
+	13, // 19: entpb.UserService.Delete:output_type -> google.protobuf.Empty
+	9,  // 20: entpb.UserService.List:output_type -> entpb.ListUserResponse
+	11, // 21: entpb.UserService.BatchCreate:output_type -> entpb.BatchCreateUsersResponse
+	16, // [16:22] is the sub-list for method output_type
+	10, // [10:16] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_entpb_entpb_proto_init() }

@@ -32,6 +32,20 @@ func (_c *UserCreate) SetEmailAddress(v string) *UserCreate {
 	return _c
 }
 
+// SetAlias sets the "alias" field.
+func (_c *UserCreate) SetAlias(v string) *UserCreate {
+	_c.mutation.SetAlias(v)
+	return _c
+}
+
+// SetNillableAlias sets the "alias" field if the given value is not nil.
+func (_c *UserCreate) SetNillableAlias(v *string) *UserCreate {
+	if v != nil {
+		_c.SetAlias(*v)
+	}
+	return _c
+}
+
 // AddAdministeredIDs adds the "administered" edge to the Category entity by IDs.
 func (_c *UserCreate) AddAdministeredIDs(ids ...int) *UserCreate {
 	_c.mutation.AddAdministeredIDs(ids...)
@@ -120,6 +134,10 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
 		_node.EmailAddress = value
+	}
+	if value, ok := _c.mutation.Alias(); ok {
+		_spec.SetField(user.FieldAlias, field.TypeString, value)
+		_node.Alias = value
 	}
 	if nodes := _c.mutation.AdministeredIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
