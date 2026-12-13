@@ -5,8 +5,9 @@ go 1.27.5
 require (
 	entgo.io/contrib v0.7.0
 	entgo.io/ent v0.14.6
-	google.golang.org/grpc v1.52.3
-	google.golang.org/protobuf v1.36.5
+	github.com/mattn/go-sqlite3 v1.14.55
+	google.golang.org/grpc v1.86.0
+	google.golang.org/protobuf v1.36.12
 )
 
 require (
@@ -21,7 +22,7 @@ require (
 	github.com/go-openapi/inflect v0.19.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.2.1 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
-	github.com/google/go-cmp v0.6.0 // indirect
+	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/hcl/v2 v2.18.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect

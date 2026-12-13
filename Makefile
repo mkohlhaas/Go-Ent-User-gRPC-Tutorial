@@ -3,12 +3,12 @@ GOFMT ?= gofmt
 PKGS  ?= ./...
 
 # Versions used by `make tools`.
-PROTOC_GEN_GO_VERSION      ?= v1.36.5
+PROTOC_GEN_GO_VERSION      ?= v1.36.12
 PROTOC_GEN_GO_GRPC_VERSION ?= v1.5.1
 
 .DEFAULT_GOAL := help
 
-.PHONY: help tidy tools generate generate-ent generate-proto build test vet fmt check all
+.PHONY: help tidy tools generate generate-ent generate-proto build run test vet fmt check all
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -35,6 +35,9 @@ generate-proto: ## Regenerate only the protobuf/gRPC code
 
 build: ## Compile all packages
 	$(GO) build $(PKGS)
+
+run: ## Start the gRPC server from cmd/server (blocks; Ctrl+C to stop)
+	$(GO) run ./cmd/server
 
 test: ## Run all tests
 	$(GO) test $(PKGS)
