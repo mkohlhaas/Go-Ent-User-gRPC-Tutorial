@@ -8,7 +8,7 @@ PROTOC_GEN_GO_GRPC_VERSION ?= v1.5.1
 
 .DEFAULT_GOAL := help
 
-.PHONY: help tidy tools generate generate-ent generate-proto build run test vet fmt check all
+.PHONY: help tidy tools generate generate-ent generate-proto build run run-client test vet fmt check all
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -38,6 +38,9 @@ build: ## Compile all packages
 
 run: ## Start the gRPC server from cmd/server (blocks; Ctrl+C to stop)
 	$(GO) run ./cmd/server
+
+run-client: ## Run the gRPC client against localhost:5000 (server must be running)
+	$(GO) run ./cmd/client
 
 test: ## Run all tests
 	$(GO) test $(PKGS)

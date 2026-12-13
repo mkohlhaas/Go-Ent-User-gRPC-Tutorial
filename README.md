@@ -22,6 +22,7 @@ Run `make` (or `make help`) to list them:
 | `make generate-proto` | Regenerate only the protobuf/gRPC code |
 | `make build` | `go build ./...` |
 | `make run` | Start the gRPC server on `:5000` |
+| `make run-client` | Run the gRPC client against the server on `:5000` |
 | `make test` | `go test ./...` |
 | `make vet` | `go vet ./...` |
 | `make fmt` | `gofmt -w` over the tree |
