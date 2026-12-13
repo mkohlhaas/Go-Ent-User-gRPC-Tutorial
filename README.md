@@ -6,7 +6,32 @@ generated from it.
 ## Requirements
 
 - Go 1.27+
+- `protoc` (only needed for protobuf/gRPC code generation)
 - The Ent code generator, registered as a module tool in `go.mod`
+
+## Make targets
+
+Run `make` (or `make help`) to list them:
+
+| Target | Description |
+| --- | --- |
+| `make tidy` | `go mod tidy` |
+| `make tools` | Install the protoc plugins used by `go generate` |
+| `make generate` | Run all `go:generate` directives (Ent + protobuf) |
+| `make generate-ent` | Regenerate only the Ent client code |
+| `make generate-proto` | Regenerate only the protobuf/gRPC code |
+| `make build` | `go build ./...` |
+| `make test` | `go test ./...` |
+| `make vet` | `go vet ./...` |
+| `make fmt` | `gofmt -w` over the tree |
+| `make check` | `vet` + `build` + `test` |
+| `make all` | `tidy` + `generate` + `check` |
+
+Install the protoc plugins once:
+
+```sh
+make tools
+```
 
 ## Setup
 

@@ -1,7 +1,9 @@
 package schema
 
 import (
+	"entgo.io/contrib/entproto"
 	"entgo.io/ent"
+	"entgo.io/ent/schema"
 	"entgo.io/ent/schema/field"
 )
 
@@ -11,11 +13,24 @@ type User struct {
 }
 
 // Fields of the User.
+
 func (User) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("name").
-			Unique(),
+			Unique().
+			Annotations(
+				entproto.Field(2), // ent implicitly creates the ID field for the entity (1)
+			),
 		field.String("email_address").
-			Unique(),
+			Unique().
+			Annotations(
+				entproto.Field(3),
+			),
+	}
+}
+
+func (User) Annotations() []schema.Annotation {
+	return []schema.Annotation{
+		entproto.Message(),
 	}
 }
