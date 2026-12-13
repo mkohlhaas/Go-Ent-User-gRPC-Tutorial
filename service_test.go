@@ -10,6 +10,7 @@ import (
 	"user-grpc/ent/user"
 
 	_ "github.com/mattn/go-sqlite3"
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 func TestServiceWithEdges(t *testing.T) {
@@ -101,5 +102,30 @@ func TestGet(t *testing.T) {
 	}
 	if len(get.Administered) != 1 {
 		t.Fatal("using WITH_EDGE_IDS edges should be returned")
+	}
+}
+
+func TestExtServiceTopUser(t *testing.T) {
+	// start by initializing an ent client connected to an in memory sqlite instance
+	ctx := context.Background()
+	client := enttest.Open(t, "sqlite3", "file:ent?mode=memory&cache=shared&_fk=1")
+	defer func() { _ = client.Close() }()
+
+	client.User.Create().
+		SetName("first").
+		SetEmailAddress("first@example.com").
+		SaveX(ctx)
+	last := client.User.Create().
+		SetName("last").
+		SetEmailAddress("last@example.com").
+		SaveX(ctx)
+
+	// TopUser is implemented by hand in ext.go, not generated from the schema.
+	top, err := entpb.NewExtService(client).TopUser(ctx, &emptypb.Empty{})
+	if err != nil {
+		t.Fatal("failed retrieving top user", err)
+	}
+	if top.GetId() != int64(last.ID) {
+		t.Fatalf("expected top user id %d, got %d", last.ID, top.GetId())
 	}
 }

@@ -67,6 +67,20 @@ This writes the client into `ent/` (`client.go`, `user*.go`, `mutation.go`,
 `hook/`, `migrate/`, `predicate/`, `runtime/`, `user/`, ...). The command is
 idempotent — rerunning it only rewrites generated files.
 
+## External gRPC service
+
+Not every RPC comes from the schema. `ent/proto/entpb/ext.proto` declares an
+extra `ExtService` whose `TopUser` method returns the user with the highest ID.
+It is implemented by hand in `ent/proto/entpb/ext.go`, reusing the generated
+`toProtoUser` helper, and registered next to `UserService` in
+`cmd/server/main.go`.
+
+Since `ext.proto` is hand-written, it is passed explicitly to `protoc` in
+`ent/proto/entpb/generate.go`, alongside the schema-generated
+`entpb/entpb.proto`. `make generate` produces `ext.pb.go` and
+`ext_grpc.pb.go`; `TestExtServiceTopUser` in `service_test.go` covers the
+implementation without opening a port.
+
 ## Build
 
 ```sh
