@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"user-grpc/ent/category"
 	"user-grpc/ent/user"
 
 	"entgo.io/ent/dialect/sql/sqlgraph"
@@ -29,6 +30,21 @@ func (_c *UserCreate) SetName(v string) *UserCreate {
 func (_c *UserCreate) SetEmailAddress(v string) *UserCreate {
 	_c.mutation.SetEmailAddress(v)
 	return _c
+}
+
+// AddAdministeredIDs adds the "administered" edge to the Category entity by IDs.
+func (_c *UserCreate) AddAdministeredIDs(ids ...int) *UserCreate {
+	_c.mutation.AddAdministeredIDs(ids...)
+	return _c
+}
+
+// AddAdministered adds the "administered" edges to the Category entity.
+func (_c *UserCreate) AddAdministered(v ...*Category) *UserCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _c.AddAdministeredIDs(ids...)
 }
 
 // Mutation returns the UserMutation object of the builder.
@@ -104,6 +120,22 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
 		_node.EmailAddress = value
+	}
+	if nodes := _c.mutation.AdministeredIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec
 }

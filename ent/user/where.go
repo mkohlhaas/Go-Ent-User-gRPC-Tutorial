@@ -6,6 +6,7 @@ import (
 	"user-grpc/ent/predicate"
 
 	"entgo.io/ent/dialect/sql"
+	"entgo.io/ent/dialect/sql/sqlgraph"
 )
 
 // ID filters vertices based on their ID field.
@@ -191,6 +192,29 @@ func EmailAddressEqualFold(v string) predicate.User {
 // EmailAddressContainsFold applies the ContainsFold predicate on the "email_address" field.
 func EmailAddressContainsFold(v string) predicate.User {
 	return predicate.User(sql.FieldContainsFold(FieldEmailAddress, v))
+}
+
+// HasAdministered applies the HasEdge predicate on the "administered" edge.
+func HasAdministered() predicate.User {
+	return predicate.User(func(s *sql.Selector) {
+		step := sqlgraph.NewStep(
+			sqlgraph.From(Table, FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, true, AdministeredTable, AdministeredColumn),
+		)
+		sqlgraph.HasNeighbors(s, step)
+	})
+}
+
+// HasAdministeredWith applies the HasEdge predicate on the "administered" edge with a given conditions (other predicates).
+func HasAdministeredWith(preds ...predicate.Category) predicate.User {
+	return predicate.User(func(s *sql.Selector) {
+		step := newAdministeredStep()
+		sqlgraph.HasNeighborsWith(s, step, func(s *sql.Selector) {
+			for _, p := range preds {
+				p(s)
+			}
+		})
+	})
 }
 
 // And groups predicates with the AND operator between them.

@@ -12,6 +12,7 @@ import (
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	strconv "strconv"
 	ent "user-grpc/ent"
+	category "user-grpc/ent/category"
 	user "user-grpc/ent/user"
 )
 
@@ -37,6 +38,12 @@ func toProtoUser(e *ent.User) (*User, error) {
 	v.Id = id
 	name := e.Name
 	v.Name = name
+	for _, edg := range e.Edges.Administered {
+		id := int64(edg.ID)
+		v.Administered = append(v.Administered, &Category{
+			Id: id,
+		})
+	}
 	return v, nil
 }
 
@@ -91,6 +98,9 @@ func (svc *UserService) Get(ctx context.Context, req *GetUserRequest) (*User, er
 	case GetUserRequest_WITH_EDGE_IDS:
 		get, err = svc.client.User.Query().
 			Where(user.ID(id)).
+			WithAdministered(func(query *ent.CategoryQuery) {
+				query.Select(category.FieldID)
+			}).
 			Only(ctx)
 	default:
 		return nil, status.Error(codes.InvalidArgument, "invalid argument: unknown view")
@@ -115,6 +125,10 @@ func (svc *UserService) Update(ctx context.Context, req *UpdateUserRequest) (*Us
 	m.SetEmailAddress(userEmailAddress)
 	userName := user.GetName()
 	m.SetName(userName)
+	for _, item := range user.GetAdministered() {
+		administered := int(item.GetId())
+		m.AddAdministeredIDs(administered)
+	}
 
 	res, err := m.Save(ctx)
 	switch {
@@ -185,6 +199,9 @@ func (svc *UserService) List(ctx context.Context, req *ListUserRequest) (*ListUs
 		entList, err = listQuery.All(ctx)
 	case ListUserRequest_WITH_EDGE_IDS:
 		entList, err = listQuery.
+			WithAdministered(func(query *ent.CategoryQuery) {
+				query.Select(category.FieldID)
+			}).
 			All(ctx)
 	}
 	switch {
@@ -250,5 +267,9 @@ func (svc *UserService) createBuilder(user *User) (*ent.UserCreate, error) {
 	m.SetEmailAddress(userEmailAddress)
 	userName := user.GetName()
 	m.SetName(userName)
+	for _, item := range user.GetAdministered() {
+		administered := int(item.GetId())
+		m.AddAdministeredIDs(administered)
+	}
 	return m, nil
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"user-grpc/ent/category"
 	"user-grpc/ent/predicate"
 	"user-grpc/ent/user"
 
@@ -55,9 +56,45 @@ func (_u *UserUpdate) SetNillableEmailAddress(v *string) *UserUpdate {
 	return _u
 }
 
+// AddAdministeredIDs adds the "administered" edge to the Category entity by IDs.
+func (_u *UserUpdate) AddAdministeredIDs(ids ...int) *UserUpdate {
+	_u.mutation.AddAdministeredIDs(ids...)
+	return _u
+}
+
+// AddAdministered adds the "administered" edges to the Category entity.
+func (_u *UserUpdate) AddAdministered(v ...*Category) *UserUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.AddAdministeredIDs(ids...)
+}
+
 // Mutation returns the UserMutation object of the builder.
 func (_u *UserUpdate) Mutation() *UserMutation {
 	return _u.mutation
+}
+
+// ClearAdministered clears all "administered" edges to the Category entity.
+func (_u *UserUpdate) ClearAdministered() *UserUpdate {
+	_u.mutation.ClearAdministered()
+	return _u
+}
+
+// RemoveAdministeredIDs removes the "administered" edge to Category entities by IDs.
+func (_u *UserUpdate) RemoveAdministeredIDs(ids ...int) *UserUpdate {
+	_u.mutation.RemoveAdministeredIDs(ids...)
+	return _u
+}
+
+// RemoveAdministered removes "administered" edges to Category entities.
+func (_u *UserUpdate) RemoveAdministered(v ...*Category) *UserUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.RemoveAdministeredIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
@@ -101,6 +138,51 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
+	}
+	if _u.mutation.AdministeredCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.RemovedAdministeredIDs(); len(nodes) > 0 && !_u.mutation.AdministeredCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.AdministeredIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -150,9 +232,45 @@ func (_u *UserUpdateOne) SetNillableEmailAddress(v *string) *UserUpdateOne {
 	return _u
 }
 
+// AddAdministeredIDs adds the "administered" edge to the Category entity by IDs.
+func (_u *UserUpdateOne) AddAdministeredIDs(ids ...int) *UserUpdateOne {
+	_u.mutation.AddAdministeredIDs(ids...)
+	return _u
+}
+
+// AddAdministered adds the "administered" edges to the Category entity.
+func (_u *UserUpdateOne) AddAdministered(v ...*Category) *UserUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.AddAdministeredIDs(ids...)
+}
+
 // Mutation returns the UserMutation object of the builder.
 func (_u *UserUpdateOne) Mutation() *UserMutation {
 	return _u.mutation
+}
+
+// ClearAdministered clears all "administered" edges to the Category entity.
+func (_u *UserUpdateOne) ClearAdministered() *UserUpdateOne {
+	_u.mutation.ClearAdministered()
+	return _u
+}
+
+// RemoveAdministeredIDs removes the "administered" edge to Category entities by IDs.
+func (_u *UserUpdateOne) RemoveAdministeredIDs(ids ...int) *UserUpdateOne {
+	_u.mutation.RemoveAdministeredIDs(ids...)
+	return _u
+}
+
+// RemoveAdministered removes "administered" edges to Category entities.
+func (_u *UserUpdateOne) RemoveAdministered(v ...*Category) *UserUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.RemoveAdministeredIDs(ids...)
 }
 
 // Where appends a list predicates to the UserUpdate builder.
@@ -226,6 +344,51 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if value, ok := _u.mutation.EmailAddress(); ok {
 		_spec.SetField(user.FieldEmailAddress, field.TypeString, value)
+	}
+	if _u.mutation.AdministeredCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.RemovedAdministeredIDs(); len(nodes) > 0 && !_u.mutation.AdministeredCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.AdministeredIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: true,
+			Table:   user.AdministeredTable,
+			Columns: []string{user.AdministeredColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(category.FieldID, field.TypeInt),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	_node = &User{config: _u.config}
 	_spec.Assign = _node.assignValues
